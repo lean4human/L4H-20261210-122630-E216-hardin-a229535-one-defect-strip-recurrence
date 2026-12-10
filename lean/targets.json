@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122630-E216-hardin-a229535-one-defect-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count arrays $A\\colon\\{0,1\\}\\times\\{0,\\ldots,n-1\\}\\to\\{0,1,2\\}$ satisfying the following conditions.\n\n- For each $0\\le j<n-1$ and each $i,i'\\in\\{0,1\\}$, join the cells $(i,j)$ and $(i',j+1)$ by one bond. Exactly one of these bonds has equal colours at its two cells.\n- Read the cells in row-major order, with position $(i,j)$ having rank $in+j$. Whenever a colour occurs, every smaller colour must have occurred at an earlier position.\n\nProve the empirical recurrence in OEIS A229535 for every integer $n\\ge 5$:\n$$a(n)=4a(n-1)-8a(n-3)-4a(n-4).$$",
+          "title": "Hardin's empirical recurrence for one-defect three-colour strips (OEIS A229535)",
+          "value": "The recurrence determines the subsequent values of the exact one-defect strip count from its first four values, replacing enumeration of increasingly large arrays with a fixed-order linear relation."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件的数组 $A\\colon\\{0,1\\}\\times\\{0,\\ldots,n-1\\}\\to\\{0,1,2\\}$ 的个数。\n\n- 对每个 $0\\le j<n-1$ 及每对 $i,i'\\in\\{0,1\\}$，在格点 $(i,j)$ 与 $(i',j+1)$ 之间连一条边。所有这些边中恰有一条边的两个端点颜色相同。\n- 按行优先顺序读取格点，格点 $(i,j)$ 的序号为 $in+j$。每当某种颜色出现时，每种比它小的颜色均须已在更早的位置出现过。\n\n证明 OEIS A229535 中的经验递推式对每个整数 $n\\ge 5$ 成立：\n$$a(n)=4a(n-1)-8a(n-3)-4a(n-4).$$",
+          "title": "Hardin 单缺陷三色条带计数的经验递推式（OEIS A229535）",
+          "value": "递推式使恰有一个缺陷的条带计数可由前四项确定后续各项，将规模不断增长的数组枚举化为固定阶数的线性关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229535, FORMULA, first line: \"Empirical: a(n) = 4*a(n-1) - 8*a(n-3) - 4*a(n-4).\" NAME, OFFSET (1,2) and AUTHOR specify the sequence.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry by R. H. Hardin records the recurrence as empirical, with no start index stated on that line. TrureTuring issue #30838 registers all indices at least five. The fixed TrureTuring Lean declaration HardinA229535Strip.result proves the recurrence for the literal row-major normalized array count at every such index. The date of the empirical recurrence itself is not separately recorded in the supplied OEIS text.",
+        "revision": "70d14e304f1d1ad0163bc68283deb5458984fab9",
+        "sha256": "2220f9a6f119cbe50fd4afa15a8aabc96e4d38ff757ac5e2796df4e1e3e3a131"
+      },
+      "state": "preparing",
+      "target_digest": "805e9d857f241cbbf8e66cfd664420fc93c860d5c8ba02390828a621b616e3f5"
+    }
+  }
 }
