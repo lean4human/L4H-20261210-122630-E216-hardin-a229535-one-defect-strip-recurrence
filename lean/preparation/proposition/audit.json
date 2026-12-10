@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The internal count is also defined at width zero. The recurrence only uses widths at least one, so this extension does not add a source obligation.",
+      "clause": "array-domain",
+      "conclusion": "The cardinality counts whole arrays satisfying the two stated filters, with each function counted once.",
+      "definitions": "The filtered universe consists of Fin 2 × Fin n → Fin 3, so array positions and the three colour labels are exactly the frozen finite domains.",
+      "dependencies": "Mathlib supplies Fin and the finite universe of functions. The array type and both filter conditions are explicitly visible in the frozen target.",
+      "hypotheses": "The row count is fixed at two, the column count varies, and the palette consists of zero, one and two.",
+      "nonvacuity": "The width parameter varies over an infinite set of positive integers. The finite array universe has an element even before imposing the defect and colour filters.",
+      "quantifiers": "For each positive width, the count ranges over every function from the two row positions and the given column positions to the three available colours.",
+      "scope_and_credit": "This is the literal array domain of Hardin's OEIS NAME field. It is narrower than the general strip framework used by the later proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one there are no adjacent column pairs. At width two the sole adjacent pair contributes exactly four distinct bonds.",
+      "clause": "consecutive-column-bonds",
+      "conclusion": "The transfer visits each physical bond once. There is no extra within-column bond or joining of the last column back to the first.",
+      "definitions": "The ordered row pairs give the two horizontal and two diagonal bonds. The empty same-column set excludes a bond joining two cells within one column.",
+      "dependencies": "List.ofFn supplies the columns. The recursive tail definition visits each consecutive pair, and the empty same-column set contributes zero.",
+      "hypotheses": "The list contains the columns in increasing order. Each transfer has both a current column and its immediate successor.",
+      "nonvacuity": "The four distinct row pairs appear in the explicit finite set, and widths at least two supply at least one column pair to receive those bonds.",
+      "quantifiers": "Every pair of consecutive columns contributes one bond for each of the four ordered choices of left and right row positions.",
+      "scope_and_credit": "The bond directions are those in Hardin's NAME field. The frozen assumptions and registered archive spell out the open boundary convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one has zero bonds and therefore count zero. At width two the rows (0,0) and (1,2) have exactly one monochromatic bond.",
+      "clause": "exactly-one-defect",
+      "conclusion": "An array passes this filter precisely when its total number of equal-colour bonds is one. Both zero and larger totals fail the filter.",
+      "definitions": "bondDefects filters an edge set for equal endpoint colours and takes its cardinality. The strip defect count adds these cardinalities along the column list.",
+      "dependencies": "The local bondDefects, tailDefects and defects functions perform finite counting in natural numbers before the outer cardinality is formed.",
+      "hypotheses": "The equality test is applied to the stated four cross-column bonds per pair. The equality to one is exact and does not impose a separate budget per column.",
+      "nonvacuity": "At width five the ordered columns (0,1), (0,2), (1,1), (0,0), (1,1) give a canonical array with exactly one equal-colour bond.",
+      "quantifiers": "The condition is on the sum of monochromatic bonds over the entire array, with one shared total across every consecutive column pair.",
+      "scope_and_credit": "The equality to one formalizes Hardin's exactly one mistake phrase. It imposes a fixed defect budget for the registered recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first position of a nonempty array must carry zero. If a higher colour never occurs, canonicality alone does not require an occurrence of it.",
+      "clause": "row-major-colour-order",
+      "conclusion": "The predicate enforces the order of first appearances without adding a separate surjectivity filter. Canonical arrays are counted directly.",
+      "definitions": "Canonical has the stated universal and existential form. The order lifted along finProdFinEquiv compares the row-major rank i times the width plus j.",
+      "dependencies": "The target uses the finite product equivalence and its pulled-back order to instantiate the explicit Canonical predicate on array positions.",
+      "hypotheses": "Positions use zero-based row and column indices. The colour comparison uses the natural order of Fin 3, independently of the column traversal for edge counting.",
+      "nonvacuity": "The width-two example with rows (0,0) and (1,2) has row-major word 0,0,1,2 and meets both filters.",
+      "quantifiers": "At every array position, for every colour strictly smaller than the value at that position, there exists a strictly earlier position carrying that smaller colour.",
+      "scope_and_credit": "Hardin's NAME field specifies row-major colour introduction. The fixed archive identifies its exact earlier-smaller-colour interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 5 the predecessor indices are 4, 2 and 1. At N = 4 the fourth lag would require index zero, which is outside the source sequence.",
+      "clause": "offset-and-start-index",
+      "conclusion": "The shifted universal quantifier covers exactly the registered index range and every count used by the equality is at an index in the source sequence.",
+      "definitions": "Use N = t + 5 for the recurrence index. The predecessor arguments N − 1, N − 3 and N − 4 become t + 4, t + 2 and t + 1.",
+      "dependencies": "The correspondence uses natural addition to encode the lower bound. It requires no use of a negative index, integer-to-natural truncation or additional initial-value premise.",
+      "hypotheses": "The source sequence uses positive indices. The registered assertion starts at five so that all three predecessor arguments are positive.",
+      "nonvacuity": "The natural parameter t can be zero and can take every larger value. The first recurrence instance uses four finite, defined counts.",
+      "quantifiers": "For every natural parameter t, t + 5 is an allowed recurrence index. Each integer index at least five has exactly one such natural parameter.",
+      "scope_and_credit": "OEIS OFFSET supplies the positive start for the sequence. The registered scope in TrureTuring issue #30838 supplies the explicit lower bound on the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest index five the two subtractive terms use the counts at indices two and one. No difference is truncated in the natural numbers.",
+      "clause": "signed-integer-codomain",
+      "conclusion": "The fixed target states a signed integer identity and preserves the signs and grouping of the empirical recurrence.",
+      "definitions": "The count function returns natural numbers. The explicit cast on the left fixes the equality type to ℤ, and the arithmetic on the right uses integer coercions.",
+      "dependencies": "The integer type and natural-to-integer coercions come from Mathlib. The source dependence is the signed expression on the first FORMULA line.",
+      "hypotheses": "The two minus signs denote ordinary subtraction of integer multiples of counts. They do not require any positivity assumptions about intermediate differences.",
+      "nonvacuity": "The two expressions are defined integers for every finite input. The proposition tests an actual equality, even if a difference is temporarily negative.",
+      "quantifiers": "The integer interpretation applies at every permitted recurrence index, regardless of the values of its individual natural counts.",
+      "scope_and_credit": "The choice of integer arithmetic faithfully renders the negative coefficients in Hardin's empirical recurrence and agrees with the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance is the equality at index five with predecessor indices four, two and one. No independent value at lag two occurs in the recurrence.",
+      "clause": "recurrence-and-proof-direction",
+      "conclusion": "The coefficient list at lags one through four is 4, 0, −8, −4. wishpool_target_prop asserts that equality in the prove direction.",
+      "definitions": "The same canonical one-defect strip count is used at all four arguments. Its natural value is used as an integer in the displayed equality.",
+      "dependencies": "The frozen proposition refers to the local count and Mathlib alone. The later TrureTuring theorem is independent proof evidence and is not an assumption of the target.",
+      "hypotheses": "The two rows, three available colours, exact one-defect criterion and row-major normalization are fixed by the count. The threshold is encoded by the shifted parameter.",
+      "nonvacuity": "The formula gives a concrete cardinality equality for an unbounded set of widths. There is no false antecedent or free choice of the counted function.",
+      "quantifiers": "The proposition asserts the recurrence for every allowed width, with no existential choice of a recurrence or restriction to the terms listed by OEIS.",
+      "scope_and_credit": "Hardin's first FORMULA line supplies the recurrence. Barker's separately signed generating function on the second line is outside this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1435b68095a98c41161dccb80c01b14d9069a2ff64aa9df0fbee2e9ca13a8b87",
+  "repository": "lean4human/L4H-20261210-122630-E216-hardin-a229535-one-defect-strip-recurrence",
+  "reviewer_operation": "site-review-zl4PaPn7na6LC_6lrb8OzfEDUIW88pHJR7fzbPaB5QQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, the NAME, OFFSET, first FORMULA and AUTHOR fields of A229535, and the registered archive account for the complete proposition. The clauses cover the two-row three-colour domain, the consecutive-column graph, the exact global defect count, the row-major convention, the positive indexing and lower bound, the signed integer arithmetic, and the full recurrence with its proof direction. Barker's signed second FORMULA line is independently identifiable and makes a separate generating-function assertion.",
+  "source_digest": "2220f9a6f119cbe50fd4afa15a8aabc96e4d38ff757ac5e2796df4e1e3e3a131",
+  "target_id": "proposition"
+}
