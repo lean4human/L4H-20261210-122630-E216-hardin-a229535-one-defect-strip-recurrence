@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count arrays $A\\colon\\{0,1\\}\\times\\{0,\\ldots,n-1\\}\\to\\{0,1,2\\}$ satisfying the following conditions.",
+      "id": "array-domain",
+      "lean_fragment": "  (Finset.univ.filter fun A : Fin 2 × Fin n → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For each $0\\le j<n-1$ and each $i,i'\\in\\{0,1\\}$, join the cells $(i,j)$ and $(i',j+1)$ by one bond. Exactly one of these bonds has equal colours at its two cells.",
+      "id": "consecutive-column-bonds",
+      "lean_fragment": "def Hardin229535Target.horizontal : Finset (Fin 2 × Fin 2) := ∅\n\ndef Hardin229535Target.between : Finset (Fin 2 × Fin 2) :=\n  {(0, 0), (1, 1), (1, 0), (0, 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly one of these bonds has equal colours at its two cells.",
+      "id": "exactly-one-defect",
+      "lean_fragment": "    Hardin229535Target.defects Hardin229535Target.horizontal Hardin229535Target.between\n      (List.ofFn fun j i => A (i, j)) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Read the cells in row-major order, with position $(i,j)$ having rank $in+j$. Whenever a colour occurs, every smaller colour must have occurred at an earlier position.",
+      "id": "row-major-colour-order",
+      "lean_fragment": "    (@Hardin229535Target.Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence has offset $1$, and $n\\ge 5$ is the first range in which all predecessor indices in the recurrence are positive.",
+      "id": "offset-and-start-index",
+      "lean_fragment": "  ∀ n : ℕ, (Hardin229535Target.a (n + 5) : ℤ) =\n    4 * Hardin229535Target.a (n + 4) - 8 * Hardin229535Target.a (n + 2) -\n      4 * Hardin229535Target.a (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is an equality in $\\mathbb{Z}$.",
+      "id": "signed-integer-codomain",
+      "lean_fragment": "  ∀ n : ℕ, (Hardin229535Target.a (n + 5) : ℤ) =\n    4 * Hardin229535Target.a (n + 4) - 8 * Hardin229535Target.a (n + 2) -\n      4 * Hardin229535Target.a (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the empirical recurrence in OEIS A229535 for every integer $n\\ge 5$:\n$$a(n)=4a(n-1)-8a(n-3)-4a(n-4).$$",
+      "id": "recurrence-and-proof-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (Hardin229535Target.a (n + 5) : ℤ) =\n    4 * Hardin229535Target.a (n + 4) - 8 * Hardin229535Target.a (n + 2) -\n      4 * Hardin229535Target.a (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-70d14e304f1d1ad0163bc68283deb5458984fab9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for the signed recurrence at every index at least five for the exact one-defect count with colours introduced in row-major order.",
+      "credit": "R. H. Hardin is credited for OEIS A229535, whose first FORMULA line labels the recurrence empirical. TrureTuring issue #30838 fixes the start index, and HardinA229535Strip.result supplies the later formal proof.",
+      "motivation": "The 2 × n strip count grows with the number of columns. A fixed recurrence gives every value after the first four from earlier values and connects the literal enumeration to an exact identity.",
+      "statement": "For each positive integer $n$, let $a(n)$ count arrays $A\\colon\\{0,1\\}\\times\\{0,\\ldots,n-1\\}\\to\\{0,1,2\\}$ satisfying the following conditions.\n\n- For each $0\\le j<n-1$ and each $i,i'\\in\\{0,1\\}$, join the cells $(i,j)$ and $(i',j+1)$ by one bond. Exactly one of these bonds has equal colours at its two cells.\n- Read the cells in row-major order, with position $(i,j)$ having rank $in+j$. Whenever a colour occurs, every smaller colour must have occurred at an earlier position.\n\nProve the empirical recurrence in OEIS A229535 for every integer $n\\ge 5$:\n$$a(n)=4a(n-1)-8a(n-3)-4a(n-4).$$",
+      "title": "Hardin's empirical recurrence for one-defect three-colour strips (OEIS A229535)"
+    },
+    "zh": {
+      "contribution": "冻结命题要求证明恰有一条同色边、按行优先顺序引入颜色的两行数组计数，从第五项起满足给定的整数递推。",
+      "credit": "R. H. Hardin 的 OEIS A229535 条目将该递推列为经验公式。TrureTuring 第 30838 号议题明确起始范围，HardinA229535Strip.result 是后续固定版本的形式化证明。",
+      "motivation": "二维条带的数组枚举随列数增长。固定递推可用前四项计算其后各项，并将原条目中的经验公式转化为关于有限计数的精确恒等式。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件的数组 $A\\colon\\{0,1\\}\\times\\{0,\\ldots,n-1\\}\\to\\{0,1,2\\}$ 的个数。\n\n- 对每个 $0\\le j<n-1$ 及每对 $i,i'\\in\\{0,1\\}$，在格点 $(i,j)$ 与 $(i',j+1)$ 之间连一条边。所有这些边中恰有一条边的两个端点颜色相同。\n- 按行优先顺序读取格点，格点 $(i,j)$ 的序号为 $in+j$。每当某种颜色出现时，每种比它小的颜色均须已在更早的位置出现过。\n\n证明 OEIS A229535 中的经验递推式对每个整数 $n\\ge 5$ 成立：\n$$a(n)=4a(n-1)-8a(n-3)-4a(n-4).$$",
+      "title": "Hardin 单缺陷三色条带计数的经验递推式（OEIS A229535）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122630-E216-hardin-a229535-one-defect-strip-recurrence",
+  "review_scope": {
+    "boundary_cases": "When the recurrence parameter is zero, the index is five and the predecessors are four, two and one. A width-one strip has no bonds, and no width-zero count occurs in the proposition.",
+    "correspondence": {
+      "conclusion": "At every index at least five the signed integer value of the count equals four times its lag-one value minus eight times its lag-three value minus four times its lag-four value.",
+      "correspondence": "The two filters implement the literal source count. Substituting N = t + 5 in the displayed recurrence gives exactly the four index expressions and coefficients of the Lean proposition.",
+      "definitions": "The target counts functions from a two-by-width array to three colours. It visits exactly the four cross-column bonds per consecutive column pair and applies the earlier-smaller-colour predicate in row-major order.",
+      "hypotheses": "The count fixes two rows and one monochromatic bond in total. Column adjacency is open-ended and the palette is ordered. The shift of the universal natural parameter imposes the recurrence threshold.",
+      "reviewer": "site-review-zl4PaPn7na6LC_6lrb8OzfEDUIW88pHJR7fzbPaB5QQ",
+      "scope": "This review covers the first FORMULA line for the registered strip only. The second FORMULA line gives Colin Barker's distinct empirical ordinary generating function, with its own statement and attribution.",
+      "source_statement": "The frozen original statement restates the first FORMULA line of OEIS A229535 using the NAME and OFFSET fields. The explicit start index comes from the registered TrureTuring scope in issue #30838."
+    },
+    "dependencies": "The target imports Mathlib and defines the counting filters locally. The frozen proposition needs no assumption about the later TrureTuring theorem.",
+    "domains": "The array type is Fin 2 × Fin n → Fin 3. The shift parameter ranges over the natural numbers, and the recurrence arithmetic and equality are in the integers.",
+    "nonvacuity": "The count is defined independently of the recurrence. A width-five witness uses columns (0,1), (0,2), (1,1), (0,0), (1,1), with just one monochromatic edge and canonical row-major colour introduction.",
+    "preparer": "site-publication-70d14e304f1d1ad0163bc68283deb5458984fab9",
+    "reviewer": "site-review-zl4PaPn7na6LC_6lrb8OzfEDUIW88pHJR7fzbPaB5QQ",
+    "source_sha256": "2220f9a6f119cbe50fd4afa15a8aabc96e4d38ff757ac5e2796df4e1e3e3a131",
+    "target_digest": "805e9d857f241cbbf8e66cfd664420fc93c860d5c8ba02390828a621b616e3f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229535, FORMULA, first line: \"Empirical: a(n) = 4*a(n-1) - 8*a(n-3) - 4*a(n-4).\" NAME, OFFSET (1,2) and AUTHOR specify the sequence.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry by R. H. Hardin records the recurrence as empirical, with no start index stated on that line. TrureTuring issue #30838 registers all indices at least five. The fixed TrureTuring Lean declaration HardinA229535Strip.result proves the recurrence for the literal row-major normalized array count at every such index. The date of the empirical recurrence itself is not separately recorded in the supplied OEIS text.",
+    "revision": "70d14e304f1d1ad0163bc68283deb5458984fab9",
+    "sha256": "2220f9a6f119cbe50fd4afa15a8aabc96e4d38ff757ac5e2796df4e1e3e3a131"
+  },
+  "source_digest": "2220f9a6f119cbe50fd4afa15a8aabc96e4d38ff757ac5e2796df4e1e3e3a131",
+  "sources": {
+    "README.md": {
+      "sha256": "2220f9a6f119cbe50fd4afa15a8aabc96e4d38ff757ac5e2796df4e1e3e3a131"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev Hardin229535Target.Row (q k : ℕ) := Fin k → Fin q\n\ndef Hardin229535Target.bondDefects {q k : ℕ}\n    (E : Finset (Fin k × Fin k)) (r t : Hardin229535Target.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef Hardin229535Target.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin229535Target.Row q k → List (Hardin229535Target.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      Hardin229535Target.bondDefects V r t + Hardin229535Target.bondDefects H t t +\n        Hardin229535Target.tailDefects H V t ts\n\ndef Hardin229535Target.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin229535Target.Row q k) → ℕ\n  | [] => 0\n  | r :: rs =>\n      Hardin229535Target.bondDefects H r r + Hardin229535Target.tailDefects H V r rs\n\ndef Hardin229535Target.horizontal : Finset (Fin 2 × Fin 2) := ∅\n\ndef Hardin229535Target.between : Finset (Fin 2 × Fin 2) :=\n  {(0, 0), (1, 1), (1, 0), (0, 1)}\n\n/-- Each smaller colour already appears at an earlier position. -/\ndef Hardin229535Target.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- One monochromatic bond, with colours introduced in row-major order. -/\ndef Hardin229535Target.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 2 × Fin n → Fin 3 =>\n    @Hardin229535Target.Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold Hardin229535Target.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 2 × Fin n → Fin 3 =>\n    Hardin229535Target.defects Hardin229535Target.horizontal Hardin229535Target.between\n      (List.ofFn fun j i => A (i, j)) = 1 ∧\n    (@Hardin229535Target.Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- OEIS A229535, the recurrence for indices at least five. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (Hardin229535Target.a (n + 5) : ℤ) =\n    4 * Hardin229535Target.a (n + 4) - 8 * Hardin229535Target.a (n + 2) -\n      4 * Hardin229535Target.a (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "805e9d857f241cbbf8e66cfd664420fc93c860d5c8ba02390828a621b616e3f5"
+  },
+  "target_id": "proposition"
+}

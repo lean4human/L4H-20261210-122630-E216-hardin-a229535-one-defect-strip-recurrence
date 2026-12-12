@@ -24,6 +24,30 @@
           "value": "递推式使恰有一个缺陷的条带计数可由前四项确定后续各项，将规模不断增长的数组枚举化为固定阶数的线性关系。"
         }
       },
+      "review": {
+        "boundary_cases": "When the recurrence parameter is zero, the index is five and the predecessors are four, two and one. A width-one strip has no bonds, and no width-zero count occurs in the proposition.",
+        "correspondence": {
+          "conclusion": "At every index at least five the signed integer value of the count equals four times its lag-one value minus eight times its lag-three value minus four times its lag-four value.",
+          "correspondence": "The two filters implement the literal source count. Substituting N = t + 5 in the displayed recurrence gives exactly the four index expressions and coefficients of the Lean proposition.",
+          "definitions": "The target counts functions from a two-by-width array to three colours. It visits exactly the four cross-column bonds per consecutive column pair and applies the earlier-smaller-colour predicate in row-major order.",
+          "hypotheses": "The count fixes two rows and one monochromatic bond in total. Column adjacency is open-ended and the palette is ordered. The shift of the universal natural parameter imposes the recurrence threshold.",
+          "reviewer": "site-review-zl4PaPn7na6LC_6lrb8OzfEDUIW88pHJR7fzbPaB5QQ",
+          "scope": "This review covers the first FORMULA line for the registered strip only. The second FORMULA line gives Colin Barker's distinct empirical ordinary generating function, with its own statement and attribution.",
+          "source_statement": "The frozen original statement restates the first FORMULA line of OEIS A229535 using the NAME and OFFSET fields. The explicit start index comes from the registered TrureTuring scope in issue #30838."
+        },
+        "dependencies": "The target imports Mathlib and defines the counting filters locally. The frozen proposition needs no assumption about the later TrureTuring theorem.",
+        "domains": "The array type is Fin 2 × Fin n → Fin 3. The shift parameter ranges over the natural numbers, and the recurrence arithmetic and equality are in the integers.",
+        "evidence": {
+          "audit_sha256": "fa57604f91ce1195133a4ced7d4fe441ab9f70656c56ac918757e478b3897eab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1435b68095a98c41161dccb80c01b14d9069a2ff64aa9df0fbee2e9ca13a8b87"
+        },
+        "nonvacuity": "The count is defined independently of the recurrence. A width-five witness uses columns (0,1), (0,2), (1,1), (0,0), (1,1), with just one monochromatic edge and canonical row-major colour introduction.",
+        "preparer": "site-publication-70d14e304f1d1ad0163bc68283deb5458984fab9",
+        "reviewer": "site-review-zl4PaPn7na6LC_6lrb8OzfEDUIW88pHJR7fzbPaB5QQ",
+        "source_sha256": "2220f9a6f119cbe50fd4afa15a8aabc96e4d38ff757ac5e2796df4e1e3e3a131",
+        "target_digest": "805e9d857f241cbbf8e66cfd664420fc93c860d5c8ba02390828a621b616e3f5"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "70d14e304f1d1ad0163bc68283deb5458984fab9",
         "sha256": "2220f9a6f119cbe50fd4afa15a8aabc96e4d38ff757ac5e2796df4e1e3e3a131"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "805e9d857f241cbbf8e66cfd664420fc93c860d5c8ba02390828a621b616e3f5"
     }
   }
